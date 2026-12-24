@@ -3,23 +3,20 @@
 ## Right Now
 **Phase:** Development — thermocouple board PRE-TC4 Rev A ordered from JLCPCB on 24 Dec 2026; waiting for the boards, and for J1 and solder paste to be bought.
 
-**Last (24 Dec 2026, pre-order review):**
-- Four-part design review: 0 critical findings. Reports in `docs/research/2026-12-24-pcb-review-*.md`.
-- All fixes applied to the real board and schematic (commit `41dca8f`): isolator capacitors moved beside the chips, 60 ground vias, keyed Molex J1, optional 5V IN connector (J3), copper clear of the screw holes, labels and Precept branding.
-- Checks on the real files: DRC 0, unconnected 0, schematic parity 0, ERC 0, isolation gaps 0 violations. Board is now **96 × 67.5 mm**.
-- 5 V bench test at the display's 5V pin, about 140 mA load: 4.717 V with a 5 V 2 A supply on the Pi (good); 4.53 V with the Lenovo 65 W adapter (too close to the 4.5 V limit).
-- Jason viewed the board, schematic and 3D view in KiCad. The red "8" there is missing symbol libraries this design does not use.
+**Last (24 Dec 2026, review, paper check and order):**
+- Design review and all fixes applied (commit `41dca8f`); DRC, ERC, parity and isolation gaps 0. Board is **96 × 67.5 mm**. Reports in `docs/research/2026-12-24-pcb-review-*.md`.
+- 5 V at the display's 5V pin, about 140 mA: 4.717 V with a 5 V 2 A supply on the Pi; 4.53 V with the Lenovo 65 W adapter (too close to the 4.5 V limit).
 - 1:1 paper check passed. Fitted for real: RFB-0505S, MAX31855, SN74AHC125, NCP1117, tantalum, SMA diode, 0805, green terminal. Not fitted: ISO7731, J1, J2, M3 (standard KiCad footprints, accepted).
 - `JLCJLCJLCJLC` marker removed from the back (JLCPCB only offered "Remove Mark"); DRC, ERC and parity still 0. Gerbers checked by drawing them back from the zip.
 - **JLCPCB order W2026122421480867 placed and paid by Jason:** 5 boards, HASL with lead, plus top stencil. US$52.50, DHL Express. Import VAT and DHL fees not included.
 
 **Next:**
-1. Watch for a JLCPCB email about the boards; the 8 slots must stay as open cut-outs. Their order page lists the stencil as 380 × 280 mm although the cart said 150 × 120 mm: confirm which. Either size works.
+1. JLCPCB approved the files on 24 Dec; watch for shipping (DHL). Their order page lists the stencil as 380 × 280 mm although the cart said 150 × 120 mm: confirm which. Either size works.
 2. Buy J1 parts from Mantech (closed until 4 Jan 2027): header 14MB-941, housing 72M7908, ready-crimped LEAD-2510 wires. Ask them to confirm stock and that the leads fit the housing. Jason had a cart open on 24 Dec; not known if ordered.
 3. Check the shelf for a 2-pin JST PH housing (PHR-2, Mantech 14M0252) for the page button.
 4. Leaded Sn63/Pb37 paste and a board thermometer: no purchase found yet. Official Pi 4 supply for the finished unit.
 5. JLCPCB bill is a **draft** in Odoo (id 6317, US$52.50). When the card charge lands on the FNB statement, change it to ZAR at that exact amount; Jason posts it. Then book the DHL import charge when it comes.
-6. Ask Jason: create an Odoo task "PCB: finish and order" in project 16 and log the time? Asked 24 Dec, not answered.
+6. Ask Jason: log 24 Dec time on an Odoo task in project 16? Asked twice, no timer was run.
 7. While the boards are made: port the firmware, bench-test T-Display-S3 USB with Artisan, start the enclosure.
 8. Assembly: `docs/2026-12-24-pcb-parts-pick-list.pdf` and `docs/2026-12-24-pcb-assembly-guide.pdf`.
 

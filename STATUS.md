@@ -82,6 +82,8 @@ Design notes: `docs/2026-09-30-tc-board-design-notes.md`.
 - [x] ~~1:1 paper check with the real parts~~
 - [ ] J1 header, housing and leads (Mantech codes found; shop reopens 4 Jan 2027)
 - [x] ~~Gerbers, stencil and JLCPCB order~~
+- [x] ~~JLCPCB invoice filed and entered as a draft Odoo bill (id 6317)~~
+- [ ] Change bill 6317 to the rand amount on the FNB statement, then post (Jason)
 - [ ] Leaded Sn63/Pb37 paste, board thermometer, official Pi 4 supply
 
 Older sessions: `docs/archive/SESSION-INDEX.md`.
