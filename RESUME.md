@@ -1,7 +1,7 @@
 # Project Resume
 
 ## Right Now
-**Phase:** Development — thermocouple board PRE-TC4 Rev A reviewed, fixed and check-clean; waiting on Jason's 1:1 paper check with real parts, then the JLCPCB order.
+**Phase:** Development — thermocouple board PRE-TC4 Rev A ordered from JLCPCB on 24 Dec 2026; waiting for the boards, and for J1 and solder paste to be bought.
 
 **Last (24 Dec 2026, pre-order review):**
 - Four-part design review: 0 critical findings. Reports in `docs/research/2026-12-24-pcb-review-*.md`.
@@ -9,17 +9,21 @@
 - Checks on the real files: DRC 0, unconnected 0, schematic parity 0, ERC 0, isolation gaps 0 violations. Board is now **96 × 67.5 mm**.
 - 5 V bench test at the display's 5V pin, about 140 mA load: 4.717 V with a 5 V 2 A supply on the Pi (good); 4.53 V with the Lenovo 65 W adapter (too close to the 4.5 V limit).
 - Jason viewed the board, schematic and 3D view in KiCad. The red "8" there is missing symbol libraries this design does not use.
-- 1:1 print sheet made and printed; scale confirmed with a ruler (96 mm wide).
+- 1:1 paper check passed. Fitted for real: RFB-0505S, MAX31855, SN74AHC125, NCP1117, tantalum, SMA diode, 0805, green terminal. Not fitted: ISO7731, J1, J2, M3 (standard KiCad footprints, accepted).
+- `JLCJLCJLCJLC` marker removed from the back (JLCPCB only offered "Remove Mark"); DRC, ERC and parity still 0. Gerbers checked by drawing them back from the zip.
+- **JLCPCB order W2026122421480867 placed and paid by Jason:** 5 boards, HASL with lead, plus top stencil. US$52.50, DHL Express. Import VAT and DHL fees not included.
 
 **Next:**
-1. **Start here:** Jason places the real parts on `docs/2026-12-24-pcb-1to1-paper-check.pdf` and reports what fits. Most important: RFB-0505S converters, green terminals, ISO7731 isolators.
-2. Buy Molex 22-27-2101 (J1), its 10-way housing and crimp pins. Housing and crimp part numbers and stock not looked up yet.
-3. Fresh Gerbers + drill files for JLCPCB, with the unframed top stencil. Choose "specify order number position" (marker `JLCJLCJLCJLC` is on the back). Jason places the order.
+1. Watch for a JLCPCB email about the boards; the 8 slots must stay as open cut-outs. Their order page lists the stencil as 380 × 280 mm although the cart said 150 × 120 mm: confirm which. Either size works.
+2. Buy J1 parts from Mantech (closed until 4 Jan 2027): header 14MB-941, housing 72M7908, ready-crimped LEAD-2510 wires. Ask them to confirm stock and that the leads fit the housing. Jason had a cart open on 24 Dec; not known if ordered.
+3. Check the shelf for a 2-pin JST PH housing (PHR-2, Mantech 14M0252) for the page button.
 4. Leaded Sn63/Pb37 paste and a board thermometer: no purchase found yet. Official Pi 4 supply for the finished unit.
-5. Ask Jason: create an Odoo task "PCB: finish and order" in project 16 and run its timer? Asked 24 Dec, not answered.
-6. While the boards are made: port the firmware, bench-test T-Display-S3 USB with Artisan, start the enclosure.
+5. Book the JLCPCB invoice in Odoo (invoice in Jason's Downloads folder, 24 Dec), then the DHL import charge when it comes.
+6. Ask Jason: create an Odoo task "PCB: finish and order" in project 16 and log the time? Asked 24 Dec, not answered.
+7. While the boards are made: port the firmware, bench-test T-Display-S3 USB with Artisan, start the enclosure.
+8. Assembly: `docs/2026-12-24-pcb-parts-pick-list.pdf` and `docs/2026-12-24-pcb-assembly-guide.pdf`.
 
-**Blocked:** Nothing. The order waits on the paper check. The Pi (10.0.10.102) did not answer on 24 Dec 2026.
+**Blocked:** Assembly waits for the boards, J1 and paste. The Pi (10.0.10.102) did not answer on 24 Dec 2026.
 
 ## Quick Context
 - Client: Quenton (Milk Depot) — coffee roaster temperature monitoring
@@ -41,7 +45,7 @@
 2. ~~Choose controller + display~~ ✓ T-Display-S3
 3. ~~Order isolation parts, T-Display-S3 and panel buttons~~ ✓
 4. ~~4-channel schematic, ERC clean~~ ✓ 7 Oct 2026
-5. PCB layout: ~~placement, slots, holes, ground zones, island routing, host routing~~ ✓ 8 Oct 2026 → ~~silk tidy, review, fixes~~ ✓ 24 Dec 2026 → paper check, order from JLCPCB
+5. PCB layout: ~~placement, slots, holes, ground zones, island routing, host routing~~ ✓ 8 Oct 2026 → ~~silk tidy, review, fixes, paper check, JLCPCB order~~ ✓ 24 Dec 2026 → boards arrive
 6. Hand-assemble the board
 7. Port firmware to ESP32-S3: 3 channels, display pages, page button, TC4 protocol
 8. Design and print the enclosure

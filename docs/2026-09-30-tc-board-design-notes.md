@@ -68,7 +68,8 @@ All nine datasheets are in `docs/parts-specs/` and were checked against the orde
 - ~~Panel-mount push button for cycling display pages~~ — ordered 2 October 2026: 10× 16 mm flat-head metal, momentary, 1NO, no LED, pre-wired, AliExpress ref 3076815630860357. Needs a 16 mm panel hole. Wire to a spare T-Display-S3 pin and GND through a 2-pin connector on this board; internal pull-up in firmware.
 - ~~Spare RFB-0505S~~ — bought.
 - Connector and cable between the board and the T-Display-S3, chosen at layout time.
-- PCBs from JLCPCB once the layout is done.
+- ~~PCBs from JLCPCB~~ — ordered 24 December 2026, W2026122421480867.
+- J1 parts, Mantech: header 14MB-941 (Morecrafts W2542L-10), housing 72M7908 (H2542-10), ready-crimped LEAD-2510 wires. Checked against the header datasheet: 2.54 mm pitch, 0.64 mm pins, 25.4 × 5.7 mm body, same locking side as the Molex. The genuine Molex (13M7733) was out of stock. Whether the leads fit the housing is still to be confirmed by Mantech.
 
 ## Corrections to the April 2026 notes in `~/tools/kicad-coffee-roaster/`
 
@@ -107,6 +108,7 @@ The board is now named **PRE-TC4 REV A**. Full review reports: `docs/research/20
 | Copper kept 3.5 mm from the mounting hole centres | Screw heads sat over island copper |
 | Logo, name, revision, channel names, +/−, J1 pin names, tantalum + marks | The board had part numbers only |
 
+- **JLCPCB order settings:** 2 layers, 96 × 67.5 mm, 1.6 mm, green, 1 oz, HASL with lead, tented vias, 0.3 mm minimum via hole, Remove Mark, no assembly, unframed top stencil. Uploading the file resets the finish, stencil and shipping choices on their form. The `JLCJLCJLCJLC` marker was removed because it could have been printed as is.
 - **Probe wire colours (confirmed by Jason):** yellow = +, red = −.
 - **Channels:** CH1 ET, CH2 BT, CH3 FT, CH4 spare. If CH4 is left unfitted, still fit U402 and C405 so the buffer input does not float.
 - **5 V at the T-Display-S3 5V pin, powered over USB from the Pi, measured with 32.6 Ω across it (about 140 mA):** Pi on a Lenovo 65 W adapter 4.59 V unloaded, 4.53 V loaded; Pi on a 5 V 2 A supply 4.785 V unloaded, 4.717 V loaded. The RFB-0505S needs at least 4.5 V. Use the official Pi 4 supply in the finished unit.

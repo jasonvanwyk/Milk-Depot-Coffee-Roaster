@@ -13,7 +13,7 @@
 
 The Pi and HMI screen running Artisan are unchanged. The Nano/stripboard plan, the 20×4 LCD and the full-system ESP32 PCB are dropped.
 
-**Board (24 December 2026):** PRE-TC4 Rev A, 96 × 67.5 mm. Schematic, layout and labels finished; pre-order review done, all fixes applied, all checks clean. Not ordered yet: waiting on the 1:1 paper check with real parts.
+**Board (24 December 2026):** PRE-TC4 Rev A, 96 × 67.5 mm. Schematic, layout and labels finished; pre-order review done, all fixes applied, all checks clean, 1:1 paper check passed. Ordered from JLCPCB 24 December 2026.
 
 Design notes: `docs/2026-09-30-tc-board-design-notes.md`.
 
@@ -79,9 +79,9 @@ Design notes: `docs/2026-09-30-tc-board-design-notes.md`.
 - [x] ~~Labels, channel names, probe polarity and Precept branding added~~
 - [x] ~~5 V supply bench test~~
 - [x] ~~1:1 print sheet made, printed and scale confirmed~~
-- [ ] 1:1 paper check with the real parts (Jason)
-- [ ] Molex J1 header, housing and crimps
-- [ ] Gerbers, stencil and JLCPCB order (Jason places it)
+- [x] ~~1:1 paper check with the real parts~~
+- [ ] J1 header, housing and leads (Mantech codes found; shop reopens 4 Jan 2027)
+- [x] ~~Gerbers, stencil and JLCPCB order~~
 - [ ] Leaded Sn63/Pb37 paste, board thermometer, official Pi 4 supply
 
 Older sessions: `docs/archive/SESSION-INDEX.md`.
@@ -108,7 +108,8 @@ Older sessions: `docs/archive/SESSION-INDEX.md`.
 | Ground zones | DONE | 8 Oct 2026. Host + 4 islands, both layers; 60 ground vias added 24 Dec 2026 |
 | Island routing | DONE | 8 Oct 2026. 4 islands, 32 vias, DRC clean on copper |
 | Host routing | DONE | 8 Oct 2026 |
-| Order PCBs | TODO | JLCPCB, with stencil, after the 1:1 paper check |
+| Order PCBs | ORDERED | 24 Dec 2026, JLCPCB W2026122421480867: 5 boards + top stencil, US$52.50, DHL Express |
+| J1 connector parts | TODO | Mantech: header 14MB-941 (R5.04), housing 72M7908 (R2.36), LEAD-2510 leads (R2.85 each), ex VAT. Genuine Molex 13M7733 was "restocking soon" |
 | Hand-assemble the board | TODO | SOIC-8 MAX31855, SOIC-16W isolators, 0805 passives |
 | Port firmware to ESP32-S3 | TODO | 3 channels, TFT pages, page button, TC4 protocol |
 | Design + print enclosure | TODO | T-Display-S3 window, panel button, 4-channel board, probe entries |
@@ -140,6 +141,8 @@ DigiKey isolation parts order of 30 September 2026: placed and paid; order numbe
 LilyGO T-Display-S3 ×1, AliExpress ref 3076608492140357, 30 September 2026: R344.00 + R29.98 shipping = R373.98, paid by card.
 
 Panel buttons ×10, AliExpress ref 3076815630860357, 2 October 2026: R110.00 goods, R329.00 total, paid by card.
+
+PRE-TC4 Rev A boards ×5 and top stencil, JLCPCB W2026122421480867, 24 December 2026: boards US$2.00 + stencil US$7.22 + DHL US$48.28 − coupon US$5.00 = US$52.50, paid by card. Import VAT and DHL fees to follow.
 
 | Item | Qty | Est. Cost | Source | Notes |
 |------|-----|-----------|--------|-------|
