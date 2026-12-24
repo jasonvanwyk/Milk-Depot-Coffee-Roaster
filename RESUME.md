@@ -18,7 +18,7 @@
 2. Buy J1 parts from Mantech (closed until 4 Jan 2027): header 14MB-941, housing 72M7908, ready-crimped LEAD-2510 wires. Ask them to confirm stock and that the leads fit the housing. Jason had a cart open on 24 Dec; not known if ordered.
 3. Check the shelf for a 2-pin JST PH housing (PHR-2, Mantech 14M0252) for the page button.
 4. Leaded Sn63/Pb37 paste and a board thermometer: no purchase found yet. Official Pi 4 supply for the finished unit.
-5. Book the JLCPCB invoice in Odoo (invoice in Jason's Downloads folder, 24 Dec), then the DHL import charge when it comes.
+5. JLCPCB bill is a **draft** in Odoo (id 6317, US$52.50). When the card charge lands on the FNB statement, change it to ZAR at that exact amount; Jason posts it. Then book the DHL import charge when it comes.
 6. Ask Jason: create an Odoo task "PCB: finish and order" in project 16 and log the time? Asked 24 Dec, not answered.
 7. While the boards are made: port the firmware, bench-test T-Display-S3 USB with Artisan, start the enclosure.
 8. Assembly: `docs/2026-12-24-pcb-parts-pick-list.pdf` and `docs/2026-12-24-pcb-assembly-guide.pdf`.

@@ -142,7 +142,7 @@ LilyGO T-Display-S3 ×1, AliExpress ref 3076608492140357, 30 September 2026: R34
 
 Panel buttons ×10, AliExpress ref 3076815630860357, 2 October 2026: R110.00 goods, R329.00 total, paid by card.
 
-PRE-TC4 Rev A boards ×5 and top stencil, JLCPCB W2026122421480867, 24 December 2026: boards US$2.00 + stencil US$7.22 + DHL US$48.28 − coupon US$5.00 = US$52.50, paid by card. Import VAT and DHL fees to follow.
+PRE-TC4 Rev A boards ×5 and top stencil, JLCPCB W2026122421480867, 24 December 2026: boards US$2.00 + stencil US$7.22 + DHL US$48.28 − coupon US$5.00 = US$52.50, paid by card. Import VAT and DHL fees to follow. Odoo draft bill id 6317 in USD, waiting for the rand amount from the bank.
 
 | Item | Qty | Est. Cost | Source | Notes |
 |------|-----|-----------|--------|-------|
