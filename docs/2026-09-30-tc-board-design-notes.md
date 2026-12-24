@@ -92,3 +92,23 @@ Each provisional footprint was compared with the part drawing. Pad positions and
 | FB101–FB402 | BLM21AG471SN1D | `L_0805_2012Metric` | Pass (BLM21 is 0805). |
 
 Everything else is 0805, SOIC-8, SOIC-14, SOIC-16W or SOT-223 and matches the ordered MPNs.
+
+## Rev A changes from the pre-order review (24 December 2026)
+
+The board is now named **PRE-TC4 REV A**. Full review reports: `docs/research/2026-12-24-pcb-review-*.md`.
+
+| Change | Why |
+|---|---|
+| C106/C206/C306/C406 moved beside the isolators (27 mm → 2.4 mm); R101–R401 down 0.3 mm to make room | They are the isolators' island-side supply capacitors |
+| 60 ground vias added (12 per island, 12 host) | Top and bottom ground met at one pin per island |
+| J1 is now a keyed Molex KK-254, 22-27-2101, same pin order | A reversed or offset plain header could damage both boards |
+| J3 "5V IN" added, 2-pin KK-254, 22-27-2021, **not fitted** | Fallback feed from the Pi 5 V pins if the 5 V through J1 is low |
+| Board 96 × 67.5 mm (top edge out 1.5 mm); mounting hole positions unchanged | Room for the KK-254 body |
+| Copper kept 3.5 mm from the mounting hole centres | Screw heads sat over island copper |
+| Logo, name, revision, channel names, +/−, J1 pin names, tantalum + marks | The board had part numbers only |
+
+- **Probe wire colours (confirmed by Jason):** yellow = +, red = −.
+- **Channels:** CH1 ET, CH2 BT, CH3 FT, CH4 spare. If CH4 is left unfitted, still fit U402 and C405 so the buffer input does not float.
+- **5 V at the T-Display-S3 5V pin, powered over USB from the Pi, measured with 32.6 Ω across it (about 140 mA):** Pi on a Lenovo 65 W adapter 4.59 V unloaded, 4.53 V loaded; Pi on a 5 V 2 A supply 4.785 V unloaded, 4.717 V loaded. The RFB-0505S needs at least 4.5 V. Use the official Pi 4 supply in the finished unit.
+- **Firmware must:** set all CS lines high first, enable the internal pull-ups on MISO and BTN, run SPI at 1 MHz, and apply K-type linearisation.
+- **Calibration:** after 20–30 minutes' warm-up in the closed enclosure.
