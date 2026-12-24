@@ -1,5 +1,13 @@
 # Sessions 2026
 
+## 9 October 2026: Hot plate chosen and ordered
+
+**Last (9 Oct 2026, hot plate):** Chose and ordered the reflow hot plate so it arrives before the PCBs.
+- `/cheap-research` (3 Sonnet agents) → `docs/research/2026-10-09-hot-plate-{requirements,products-sa,reflow-process}.md`. Key finding: the 96 × 66 mm board with pours on both layers needs a plate that overhangs it on all sides, so every SA-stocked plate (MHP30/MHP50/HT-P1A, 30–50 mm) is out.
+- Compared four AliExpress 946C listings in Chrome (seller rating, stated specs, shipping). Ordered **UYUE 946C 200 × 200 mm, 600 W, 220 V EU plug** from Caius Store, ref 3076880346740357, R2,556.99 (R556 + R2,000.99 courier), due 22 Oct 2026. Fit an earthed IEC lead, bin the supplied adapter.
+- Reflow oven considered and rejected for 2–5 single-sided boards; T-962 would need firmware + insulation mods.
+- Follow-ups: leaded Sn63/Pb37 paste syringe (SA stock unverified — Communica or DigiKey ZA), add unframed stainless stencil to the JLCPCB order, K-type or IR thermometer for board temp.
+
 ## 8 October 2026 — layout session 5: host routing applied to the real board, verified beyond DRC
 
 **Last (8 Oct 2026, layout session 5):** Host routing applied to the real board and verified beyond DRC.

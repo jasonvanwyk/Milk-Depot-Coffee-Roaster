@@ -1,6 +1,6 @@
 # Project Status - Milk Depot Coffee Roaster
 
-**Last Updated:** 2026-10-09
+**Last Updated:** 2026-12-24
 **Quote Ref:** PO P00041 (thermocouples)
 **Status:** Development
 **Payment Terms:** Invoice on delivery (GPA Trading)
@@ -9,7 +9,13 @@
 
 ## Current Phase: Development
 
-**DIRECTION RESET (30 September 2026).** Controller and display: LilyGO T-Display-S3. Thermocouple front end: one custom 4-channel board (3 fitted), each channel galvanically isolated, because the probes are grounded-junction. Everything in one custom 3D-printed enclosure. The Pi + HMI running Artisan is unchanged. The Nano/stripboard plan, the 20×4 LCD and the full-system ESP32 PCB are dropped. Isolation parts ordered and paid (DigiKey, 30 September 2026). T-Display-S3 and panel buttons ordered and paid (AliExpress, 30 September and 2 October 2026). Schematic drawn 2–7 October 2026 in `kicad/tc-board-4ch/` and ERC-clean on 7 October 2026; footprints checked and chassis network dropped the same day. PCB layout started 8 October 2026: board setup, custom isolation DRC rules, all 82 parts placed, eight isolation slots and four mounting holes in, five ground zones (host + 4 islands, both layers) filled, DRC clean on copper; islands and host fully routed (0 unconnected), DRC and two independent clearance audits clean; silk tidy and review next. Design notes: `docs/2026-09-30-tc-board-design-notes.md`.
+**Direction (30 September 2026):** LilyGO T-Display-S3 as controller and display, plus one custom 4-channel thermocouple board (3 channels used), each channel isolated because the probes are grounded-junction. Both go in one 3D-printed enclosure.
+
+The Pi and HMI screen running Artisan are unchanged. The Nano/stripboard plan, the 20×4 LCD and the full-system ESP32 PCB are dropped.
+
+**Board (24 December 2026):** PRE-TC4 Rev A, 96 × 67.5 mm. Schematic, layout and labels finished; pre-order review done, all fixes applied, all checks clean. Not ordered yet: waiting on the 1:1 paper check with real parts.
+
+Design notes: `docs/2026-09-30-tc-board-design-notes.md`.
 
 ---
 
@@ -63,13 +69,20 @@
 | Island routing | 2026-10-08 | All 4 islands routed in the GUI, 8 vias each, +5V_ISO 0.4 mm, 0 copper violations, unconnected 137 → 37 (host only) |
 | Host routing plan | 2026-10-08 | `kicad/tc-board-4ch/host-routing.py` + `docs/2026-10-08-host-routing-plan.md`; 5 part moves, 75 tracks, 37 vias; DRC-clean on scratch copy |
 | Host routing applied + verified | 2026-10-08 | Script applied to the real board: 0 unconnected, 0 copper errors. Netlist 276/276, net classes clean, isolation rules proven by planted tracks, gaps 2.0/3.0 mm measured, `geom-audit.py` + `zone-audit.py` 0 violations |
+| Isolation parts, display, buttons, hot plate received | 2026-10-26 | Odoo P00173, P00174, P00175, P00179 |
+| Pre-order review and fixes | 2026-12-24 | 0 critical; fixes in commit `41dca8f`; reports `docs/research/2026-12-24-pcb-review-*.md` |
+| 5 V supply bench test | 2026-12-24 | 4.717 V at about 140 mA with a 5 V 2 A supply on the Pi; 4.53 V with the Lenovo 65 W adapter |
 
-### Session Completed Items (9 Oct 2026 — hot plate)
-- [x] ~~Hot plate research: requirements, SA sourcing, reflow process (`docs/research/2026-10-09-hot-plate-*.md`)~~
-- [x] ~~UYUE 946C 200 mm hot plate ordered from AliExpress, ref 3076880346740357, due 22 Oct 2026~~
-- [ ] Leaded Sn63/Pb37 paste, stencil with JLCPCB order, board thermometer
-- [ ] GUI DRC run, silk tidy (85 warnings)
-- [ ] `/pcb-review-engineer`, JLCPCB order
+### Session Completed Items (24 Dec 2026 — pre-order review)
+- [x] ~~Four-part design review: schematic, layout, power and accuracy, host integration~~
+- [x] ~~All review fixes applied to the real board and schematic; DRC, ERC and parity 0~~
+- [x] ~~Labels, channel names, probe polarity and Precept branding added~~
+- [x] ~~5 V supply bench test~~
+- [x] ~~1:1 print sheet made, printed and scale confirmed~~
+- [ ] 1:1 paper check with the real parts (Jason)
+- [ ] Molex J1 header, housing and crimps
+- [ ] Gerbers, stencil and JLCPCB order (Jason places it)
+- [ ] Leaded Sn63/Pb37 paste, board thermometer, official Pi 4 supply
 
 Older sessions: `docs/archive/SESSION-INDEX.md`.
 
@@ -81,19 +94,21 @@ Older sessions: `docs/archive/SESSION-INDEX.md`.
 | Mantech LCD + screw terminals received | DONE | #178252 (MD0074 LCD) + #210901 (DG127 terminals, headers) |
 | BSS138 from Mantech | NOT NEEDED | Dropped from design — digital isolators handle the voltage levels |
 | Full-system ESP32 schematic | ABANDONED | Replaced by T-Display-S3 + isolated breakouts |
-| Isolation parts order (DigiKey) | ORDERED + PAID | 30 Sep 2026. 9 lines, enough for 2 boards. Awaiting delivery |
+| Isolation parts order (DigiKey) | RECEIVED | 30 Sep 2026, Odoo P00173. 9 lines, enough for 2 boards |
 | T-Display-S3 order (AliExpress) | RECEIVED | 30 Sep 2026. 1× non-touch, unsoldered pins, LilyGO Official Store, ref 3076608492140357, R373.98 incl. shipping. **Received 15 Oct 2026** (Speedaf ZA000445686R, customs R202.95). Landed cost R576.93 |
 | Panel buttons order (AliExpress) | RECEIVED | 2 Oct 2026. 10× 16 mm flat-head momentary 1NO, no LED, pre-wired, DIANQI Electric Official Store, ref 3076815630860357, R329.00. **Received 15 Oct 2026** (Speedaf ZA000449691R, customs R109.45). Landed cost R438.45 (R43.85 each) |
-| Hot plate order (AliExpress) | ORDERED + PAID | 9 Oct 2026. UYUE 946C 200×200 mm, 600 W, 220 V EU plug, Caius Store, ref 3076880346740357, R2,556.99 incl. R2,000.99 shipping. **Customs (UPS B600R573SVF): R362.25 paid 15 Oct 2026 via PayGate (customs VAT R27.60 + UPS fees R334.65); importer docs sent 16 Oct 2026** — see `correspondence/2026-10-15-16_email.md`. Landed cost to compute = R2,556.99 + R362.25 + any further UPS invoice; Odoo bill 6019 posted and paid 16 Oct; landed costs go on the receipt. Estimated delivery 22 Oct 2026. Research: `docs/research/2026-10-09-hot-plate-*.md` |
+| Hot plate order (AliExpress) | RECEIVED | UYUE 946C 200×200 mm, 600 W, 220 V, ref 3076880346740357, R2,556.99. Received 26 Oct 2026 (Odoo P00179, WH/IN/00069) |
+| Hot plate customs (UPS B600R573SVF) | PAID | R362.25 paid 15 Oct 2026 (VAT R27.60 + UPS fees R334.65). See `correspondence/2026-10-15-16_email.md` |
+| Hot plate landed cost | CHECK | R2,556.99 + R362.25 + any further UPS invoice. Bill 6019 posted and paid 16 Oct; landed costs go on the receipt |
 | Spare RFB-0505S | BOUGHT | Supplier and quantity not recorded |
 | Buy remaining parts | TODO | Optional second T-Display-S3. Display cable: 10-way Dupont ribbon, no purchase needed |
 | Bench-test T-Display-S3 USB with Artisan | TODO | Not a blocker; firmware fix and UART fallback known |
 | Footprint check before layout | DONE | 7 Oct 2026. DG127 custom footprint; chassis network left out |
-| PCB placement, slots, holes | DONE | 8 Oct 2026. 96 × 66 mm, DRC clean on copper, silk tidy pending |
-| Ground zones | DONE | 8 Oct 2026. Host + 4 islands, both layers, fills verified; 5 starved-thermal errors to clear in routing |
+| PCB placement, slots, holes | DONE | 8 Oct 2026. Board size now 96 × 67.5 mm |
+| Ground zones | DONE | 8 Oct 2026. Host + 4 islands, both layers; 60 ground vias added 24 Dec 2026 |
 | Island routing | DONE | 8 Oct 2026. 4 islands, 32 vias, DRC clean on copper |
-| Host routing | PLANNED | Plan DRC-clean on scratch copy (8 Oct 2026); apply to real board next, then silk tidy and review before fab |
-| Order PCBs | TODO | JLCPCB |
+| Host routing | DONE | 8 Oct 2026 |
+| Order PCBs | TODO | JLCPCB, with stencil, after the 1:1 paper check |
 | Hand-assemble the board | TODO | SOIC-8 MAX31855, SOIC-16W isolators, 0805 passives |
 | Port firmware to ESP32-S3 | TODO | 3 channels, TFT pages, page button, TC4 protocol |
 | Design + print enclosure | TODO | T-Display-S3 window, panel button, 4-channel board, probe entries |
@@ -167,6 +182,10 @@ Panel buttons ×10, AliExpress ref 3076815630860357, 2 October 2026: R110.00 goo
 24. **Single custom 3D-printed enclosure** for T-Display-S3 + thermocouple board, designed and printed in-house (30 September 2026)
 25. **One 4-channel thermocouple board** (3 fitted) instead of three breakouts, each channel on its own isolated island — supersedes the separate-breakout part of decision 21 (30 September 2026)
 26. **Isolation parts:** ISO7731DWR isolator, Recom RFB-0505S DC-DC, SN74AHC125 MISO buffer, tantalum output capacitor on the NCP1117 (30 September 2026)
+27. **Board name PRE-TC4 Rev A** — Precept naming, not "MD" for the client (24 December 2026)
+28. **J1 is a keyed Molex KK-254 10-way** — a plain header could be plugged in backwards and damage both boards (24 December 2026)
+29. **J3 5V IN added but not fitted** — fallback feed from the Pi if the 5 V through the display is too low (24 December 2026)
+30. **Channel order CH1 ET, CH2 BT, CH3 FT, CH4 spare; probe wires yellow +, red −** (24 December 2026)
 
 ---
 

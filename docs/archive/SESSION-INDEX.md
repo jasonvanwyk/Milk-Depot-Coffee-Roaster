@@ -6,6 +6,7 @@ needed. Current state lives in RESUME.md; the dashboard in STATUS.md.
 
 | Date | Headline | Archive |
 |------|----------|---------|
+| 2026-10-09 | Hot plate researched and ordered: UYUE 946C 200 x 200 mm, AliExpress ref 3076880346740357 | sessions-2026.md |
 | 2026-10-08 | Layout session 5: host routing applied to the real board, 0 unconnected, 0 copper errors; DRC blind spot disproved, geom/zone audit scripts kept | sessions-2026.md |
 | 2026-10-08 | Layout session 4: host routing generator written, 5 part moves + 75 tracks + 37 vias, DRC-clean on a scratch copy, not yet applied | sessions-2026.md |
 | 2026-10-08 | Layout session 3: all four islands routed in the GUI, 32 vias, DRC clean on copper, unconnected 137 → 37 | sessions-2026.md |
